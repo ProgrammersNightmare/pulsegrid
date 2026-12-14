@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseGrid — Web Audio Step Sequencer</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>PULSEGRID</h1>
+          <span class="badge">WEB AUDIO STUDIO</span>
+        </div>
+
+        <div class="transport">
+          <button id="btn-play" class="btn btn-primary" type="button">PLAY</button>
+          <button id="btn-stop" class="btn" type="button">STOP</button>
+          <button id="btn-export" class="btn" type="button">EXPORT WAV</button>
+          <button id="btn-clear" class="btn btn-danger" type="button">CLEAR</button>
+        </div>
+
+        <div class="controls-inline">
+          <label class="control-item" for="bpm-input">
+            <span>BPM</span>
+            <input id="bpm-input" type="number" min="60" max="200" value="124" />
+          </label>
+          <label class="control-item" for="swing-slider">
+            <span>SWING: <strong id="swing-val">0%</strong></span>
+            <input id="swing-slider" type="range" min="0" max="50" value="0" />
+          </label>
+          <label class="control-item" for="preset-select">
+            <span>PRESET</span>
+            <select id="preset-select">
+              <option value="techno">Pulse Drive</option>
+              <option value="minimal">Minimal Dub</option>
+              <option value="breakbeat">Syncopated</option>
+              <option value="empty">Blank Grid</option>
+            </select>
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="scope-panel">
+          <div class="scope-header">
+            <span class="section-label">REAL-TIME MASTER WAVEFORM &amp; SPECTRUM</span>
+            <span id="step-readout" class="step-readout">STEP: 01 / 16</span>
+          </div>
+          <canvas id="scope-canvas"></canvas>
+        </section>
+
+        <section class="grid-panel">
+          <div id="step-headers" class="step-headers"></div>
+          <div id="tracks-container" class="tracks-container"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
